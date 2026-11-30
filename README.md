@@ -41,15 +41,9 @@ if err != nil {
 	return err // unknown: do not send
 }
 if d.Status == suppression.StatusSuppressed {
-	return nil // d.Matches says why
+	return nil // suppressed; d.Matches says why. not_suppressed is not consent.
 }
 ```
-
-A check returns `suppressed`, `not_suppressed`, or `unknown` with an error.
-A store failure is never reported as `not_suppressed`.
-
-`not_suppressed` only means no record applies. It is not consent, a valid
-address or a promise of delivery.
 
 ## Learn more
 
