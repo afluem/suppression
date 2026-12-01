@@ -24,7 +24,7 @@ for _, rcpt := range dsn.Recipients {
 		continue // not a fact about the recipient: sender, content, policy or temporary
 	}
 	addr := rcpt.FinalRecipient.Address
-	if o := rcpt.OriginalRecipient; o.Type == "rfc822" && o.Address != "" {
+	if o := rcpt.OriginalRecipient; (o.Type == "rfc822" || o.Type == "utf-8") && o.Address != "" {
 		addr = o.Address // the address you sent to, before any forwarding
 	}
 	_, err := list.Suppress(ctx, suppression.Record{
@@ -44,9 +44,9 @@ for _, rcpt := range dsn.Recipients {
 }
 ```
 
-Use Original-Recipient only when its type is `rfc822`: an RFC 6533
-`utf-8` address can arrive encoded (`jos\x{E9}@example.net`), and bounce
-keeps it as sent. Set `OccurredAt` from the event, not from the time you
+Use Original-Recipient when its type is `rfc822` or `utf-8`. bounce
+decodes RFC 6533 `utf-8` addresses (`jos\x{E9}@example.net`) since v0.2.0;
+with v0.1.0, use `rfc822` only. Set `OccurredAt` from the event, not from the time you
 process it: it is what lets a replayed DSN lose to a later revocation.
 
 The same DSN processed twice leaves one record. A DSN replayed after an
