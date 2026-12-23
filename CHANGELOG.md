@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/afluem/suppression/compare/v0.1.0...v0.1.1) (2026-12-23)
+
+
+### Fixed
+
+* **deps:** bump golang.org/x/net to v0.65.0 ([23ee45d](https://github.com/afluem/suppression/commit/23ee45d96f095cafdbd7dc14fb7fb6381173641b))
+
 ## 0.1.0 (2026-12-01)
 
 
